@@ -80,3 +80,61 @@ footer{background:var(--ink);color:white;padding:27px 6.5%;display:flex;align-it
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Qaliso ownership-led refinement */
+.hero{min-height:720px}
+.hero h1{max-width:680px;font-size:clamp(58px,6.6vw,94px)}
+.hero-lead{max-width:510px}
+.ownership{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;background:#fffdf8;position:relative;overflow:hidden}
+.ownership:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #3457e81c;border-radius:50%;right:-190px;top:-190px;box-shadow:0 0 0 35px #3457e809,0 0 0 70px #3457e806;pointer-events:none}
+.ownership-intro,.ownership-steps{position:relative;z-index:1}
+.ownership h2{font:700 clamp(48px,5.4vw,74px)/.98 var(--display);letter-spacing:-4px;margin:22px 0 25px}
+.ownership h2 em{font-style:normal;color:var(--blue)}
+.ownership-intro>p:not(.eyebrow){max-width:470px;color:var(--muted);font-size:14px;line-height:1.9}
+.ownership-steps article{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:25px 0;border-top:1px solid var(--line)}
+.ownership-steps article:last-of-type{border-bottom:1px solid var(--line)}
+.ownership-steps article>span{font:700 12px var(--display);color:var(--blue);padding-top:4px}
+.ownership-steps h3{font:700 20px var(--display);margin:0 0 8px}
+.ownership-steps p{font-size:12px;line-height:1.8;color:var(--muted);margin:0;max-width:560px}
+.ownership-note{font-size:10px!important;line-height:1.7!important;color:#858b80!important;margin-top:18px}
+.plan-top{align-items:center;min-height:24px}
+.plan-emblem{display:none}
+.popular{position:static;display:inline-flex;align-items:center;background:var(--lime);color:var(--ink);font-size:7px;font-weight:800;letter-spacing:.8px;padding:9px 11px;white-space:nowrap;border-radius:2px}
+.plan-featured .popular{box-shadow:0 4px 0 #17231f18}
+.bakery-art{background:#f8e5e4;color:#65483f}
+.bakery-art>span{font-size:39px!important;line-height:.88!important}
+.bakery-art i{color:#d98291!important}
+.bakery-art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#fff8ef;border:1px solid #e7b6b8;right:-40px;bottom:-55px;box-shadow:0 0 0 13px #ffffff55}
+.bakery-art .bakery-whisk{position:absolute;right:22px;top:22px;width:75px;height:75px;border:2px solid #d98291;border-radius:50%;display:grid;place-items:center;color:#d98291;font-size:40px;transform:rotate(12deg)}
+.bakery-art small{position:absolute;left:22px;bottom:17px;font-size:7px;letter-spacing:1px;font-weight:700}
+/* Scroll reveals add pace without turning the page into a gimmick. */
+.reveal-ready{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready.is-visible{opacity:1;transform:translateY(0)}
+.ownership-steps article:nth-child(2),.service-list article:nth-child(2){transition-delay:.08s}
+.ownership-steps article:nth-child(3),.service-list article:nth-child(3){transition-delay:.16s}
+.sample:nth-child(2),.plan-grid article:nth-child(2){transition-delay:.1s}
+.sample:nth-child(3),.plan-grid article:nth-child(3){transition-delay:.2s}
+.hero-copy{animation:hero-enter .85s cubic-bezier(.2,.7,.2,1) both}
+.hero-stage{animation:stage-enter 1s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stage-enter{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:900px){.ownership{gap:5%;grid-template-columns:.85fr 1.15fr}.ownership h2{font-size:54px}}
+@media(max-width:650px){
+ .hero{min-height:0;padding-top:58px;padding-bottom:70px}
+ .hero h1{font-size:clamp(48px,13vw,66px);letter-spacing:-3.8px;line-height:1.02;overflow-wrap:normal}
+ .hero-stage{transform:scale(.82);transform-origin:top center;height:360px;margin:10px -30px -8px}
+ .hero-bottom{gap:8px;letter-spacing:.35px;font-size:5.5px}
+ .ownership{display:block;padding-top:78px;padding-bottom:78px}
+ .ownership h2{font-size:clamp(47px,12vw,60px);letter-spacing:-3px}
+ .ownership-steps{margin-top:38px}
+ .ownership-steps article{grid-template-columns:32px 1fr;gap:12px;padding:21px 0}
+ .ownership-steps h3{font-size:18px}
+ .plan-top{gap:8px;align-items:flex-start}
+ .popular{font-size:6px;padding:8px 9px}
+ .plan-featured{overflow:hidden}
+ .bakery-art{height:250px}
+ footer{row-gap:16px}
+}
+@media(max-width:380px){.header-cta{font-size:8px;padding:10px}.wordmark{font-size:15px}.hero h1{font-size:47px}.hero-stage{transform:scale(.75);height:330px}.popular{font-size:5.5px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.reveal-ready,.hero-copy,.hero-stage{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
