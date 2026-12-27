@@ -205,3 +205,18 @@ footer{background:var(--ink);color:white;padding:27px 6.5%;display:flex;align-it
 .project-card{grid-column:2}
 .project-card:nth-child(2){margin-top:0}
 @media(max-width:650px){.project-grid{display:block}.project-card{width:100%}}
+
+/* Legal and trust pages */
+.footer-links{display:flex;align-items:center;gap:22px}
+.footer-links a{font-size:8px;letter-spacing:1px;color:#aab5aa}
+.footer-links a:hover{color:var(--lime)}
+.legal-page{max-width:850px;min-height:75vh;margin:0 auto;padding:70px 28px 100px}
+.legal-back{display:inline-block;font-size:11px;font-weight:700;margin-bottom:55px;color:var(--blue)}
+.legal-page h1{font:700 clamp(48px,7vw,76px)/1 var(--display);letter-spacing:-4px;margin:18px 0}
+.legal-updated{font-size:10px;color:#899084;margin-bottom:30px}
+.legal-lead{font-size:15px;line-height:1.9;color:#4e5b51;margin:0 0 42px}
+.legal-page h2{font:700 21px var(--display);letter-spacing:-.5px;margin:35px 0 10px}
+.legal-page p:not(.eyebrow):not(.legal-updated){font-size:12px;line-height:1.9;color:#657066}
+.legal-page a:not(.legal-back){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.legal-note{border-left:3px solid var(--lime);padding:14px 17px;background:#fffdf8;margin-top:38px}
+@media(max-width:650px){.legal-page{padding:48px 6% 75px}.legal-page h1{letter-spacing:-2.5px}.footer-links{width:100%;justify-content:space-between}}
