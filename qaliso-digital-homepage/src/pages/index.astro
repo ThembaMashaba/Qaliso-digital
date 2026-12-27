@@ -77,11 +77,68 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </section>
 <section class="contact section" id="contact">
   <div class="contact-copy"><p class="eyebrow ink">05 / YOUR MOVE</p><h2>Ready to look<br/>like <em>the real deal?</em></h2><p class="body-copy">Tell us what you’re building. We’ll help you figure out what your website needs to do — and make it happen.</p><div class="contact-aside"><span class="brand-cross" aria-hidden="true"></span><p>No pressure. No jargon.<br/><b>Your business stays yours.</b></p></div></div>
-  <div class="contact-panel"><span>LET’S GET YOUR IDEA OUT THERE</span><h3>Make your<br/>next move a<br/><i>good one.</i></h3><a href="mailto:hello@qaliso.co.za?subject=Website%20enquiry%20-%20Qaliso%20Digital">Start your project <b>↗︎</b></a><small>hello@qaliso.co.za</small></div>
+  <div class="contact-panel">
+    <span>LET’S GET YOUR IDEA OUT THERE</span>
+    <h3>Make your<br/>next move a<br/><i>good one.</i></h3>
+    <form class="enquiry-form" id="enquiry-form" action="https://formsubmit.co/ajax/hello@qaliso.co.za" method="POST">
+      <input type="hidden" name="_subject" value="New website enquiry — Qaliso Digital"/>
+      <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+      <label for="enquiry-name">Full name</label>
+      <input id="enquiry-name" name="name" type="text" autocomplete="name" placeholder="Your name" required/>
+      <label for="enquiry-email">Email address</label>
+      <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required/>
+      <label for="enquiry-business">Business name <span>(optional)</span></label>
+      <input id="enquiry-business" name="business" type="text" autocomplete="organization" placeholder="Your business"/>
+      <label for="enquiry-package">Which package are you considering?</label>
+      <select id="enquiry-package" name="package" required>
+        <option value="" disabled selected>Select a package</option>
+        <option>Launch</option><option>Business</option><option>Business Plus</option><option>Not sure yet</option>
+      </select>
+      <label for="enquiry-message">Tell us about your project</label>
+      <textarea id="enquiry-message" name="message" rows="4" placeholder="What does your business do, and what would you like your website to achieve?" required></textarea>
+      <button type="submit" id="enquiry-submit">Send enquiry <b aria-hidden="true">↗︎</b></button>
+      <p class="form-status" id="enquiry-status" role="status" aria-live="polite">We’ll reply to your email as soon as we can.</p>
+    </form>
+    <small>Prefer email? hello@qaliso.co.za</small>
+  </div>
 </section>
 </main>
 <footer><a class="wordmark footer-mark" href="/"><span class="mark">q.</span><span>qaliso<span class="wordmark-light">digital</span></span></a><p>Good ideas deserve a place of their own.</p><span>© {new Date().getFullYear()} Qaliso Digital</span><a href="#top">BACK TO TOP ↑</a></footer>
 <script>
+  const enquiryForm = document.querySelector('#enquiry-form');
+  if (enquiryForm) {
+    const submitButton = enquiryForm.querySelector('#enquiry-submit');
+    const status = enquiryForm.querySelector('#enquiry-status');
+    enquiryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!enquiryForm.reportValidity()) return;
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Sending…';
+      status.textContent = 'Sending your enquiry…';
+      status.dataset.state = 'pending';
+      try {
+        const response = await fetch(enquiryForm.action, {
+          method: 'POST',
+          body: new FormData(enquiryForm),
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json();
+        if (!response.ok || String(result.success).toLowerCase() !== 'true') {
+          throw new Error(result.message || 'The enquiry could not be sent.');
+        }
+        enquiryForm.reset();
+        status.textContent = 'Thank you — your enquiry has been submitted. We’ll be in touch.';
+        status.dataset.state = 'success';
+      } catch (error) {
+        status.textContent = 'Sorry, we couldn’t send that just now. Please email hello@qaliso.co.za instead.';
+        status.dataset.state = 'error';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Send enquiry <b aria-hidden="true">↗︎</b>';
+      }
+    });
+  }
+
   const revealTargets = document.querySelectorAll('.intro-main, .intro-aside, .ownership-intro, .ownership-steps article, .sample, .services-heading, .service-list article, .manifesto h2, .plan-grid article, .contact-copy, .contact-panel');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     revealTargets.forEach((element) => element.classList.add('reveal-ready'));
