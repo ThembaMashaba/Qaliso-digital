@@ -46,14 +46,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p class="ownership-note">Third-party platforms, licences, domains and hosting have their own fees and terms. Exact handover scope and timing are set out in your agreement.</p>
   </div>
 </section>
-<section class="showcase section">
-  <div class="showcase-head"><div><p class="eyebrow ink">A LITTLE MORE YOU. A LOT MORE IMPACT.</p><h2>Not templates.<br/><em>Your kind of different.</em></h2></div><p>Whether you’re launching an idea or levelling up an established brand, your website should feel like <b>your</b> business — not everybody else’s.</p></div>
-  <div class="showcase-grid">
-    <article class="sample"><div class="sample-browser"><span>● ● ●</span><small>WHISKED WITH LOVE / ARTISAN BAKERY</small></div><div class="sample-one-art bakery-art"><span>MADE<br/>WITH<br/><i>LOVE.</i></span><div class="bakery-whisk" aria-hidden="true">♡</div><small>FRESHLY BAKED · WHISKED WITH LOVE</small></div><div class="sample-label"><b>01 / WHISKED WITH LOVE</b><span>Bakery · Warm & personal</span></div></article>
-    <article class="sample sample-offset"><div class="sample-browser"><span>● ● ●</span><small>FORM / CREATIVE STUDIO</small></div><div class="sample-two-art"><span>MAKE<br/>ROOM<br/>FOR <i>IDEAS.</i></span><div class="shape shape-a"></div><div class="shape shape-b"></div></div><div class="sample-label"><b>02 / FORM STUDIO</b><span>Creative · Expressive ↗︎</span></div></article>
-    <article class="sample sample-offset-more"><div class="sample-browser"><span>● ● ●</span><small>FIELDWORK / CONSULTING</small></div><div class="sample-three-art"><span>Clarity<br/>creates<br/><i>momentum.</i></span><div class="sun"></div><small>FIELDWORK / ADVISORY</small></div><div class="sample-label"><b>03 / FIELDWORK</b><span>Professional · Refined ↗︎</span></div></article>
+<section class="showcase section" id="projects">
+  <div class="showcase-head"><div><p class="eyebrow ink">REAL BUSINESSES. REAL DIGITAL BUILDS.</p><h2>Work that gets<br/><em>things moving.</em></h2></div><p>A South African platform built to make reliable job opportunities easier to discover and access.</p></div>
+  <div class="project-grid">
+    <article class="project-card project-jobs">
+      <a class="project-preview jobs-preview" href="https://jobs-za.co.za" target="_blank" rel="noopener noreferrer" aria-label="Visit Jobs ZA website">
+        <div class="preview-browser"><span>● ● ●</span><small>JOBS-ZA.CO.ZA</small><b>↗</b></div>
+        <div class="jobs-screen">
+          <div class="jobs-brand"><span>JOBS</span><b>ZA</b><i>CAREERS START HERE</i></div>
+          <div class="jobs-screen-copy"><small>YOUR NEXT CHAPTER STARTS HERE</small><strong>Find work.<br/><em>Move forward.</em></strong><span>Explore opportunities across South Africa.</span></div>
+          <div class="jobs-screen-foot"><span>VACANCIES</span><span>CAREER RESOURCES</span><span>JOBS ACROSS SA</span></div>
+        </div>
+      </a>
+      <div class="project-info"><div><span class="project-number">01 / JOBS ZA</span><span class="project-type">Recruitment platform · South Africa</span></div><h3>A clearer route to opportunity.</h3><p>A South African job directory connecting jobseekers to vacancy listings and career resources, with a focus on reliable links and straightforward access.</p><a class="project-link" href="https://jobs-za.co.za" target="_blank" rel="noopener noreferrer">Visit Jobs ZA <b>↗</b></a></div>
+    </article>
   </div>
-  <p class="sample-disclaimer">Whisked with Love is our first showcase build. Product photography and final ordering details will be added with the bakery owner.</p>
+  <p class="sample-disclaimer">Jobs ZA — a Qaliso Digital project.</p>
 </section>
 <section class="services section" id="services">
   <div class="section-kicker light"><span>02</span> / WHAT WE BRING TO THE TABLE</div>
@@ -122,15 +130,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           body: new FormData(enquiryForm),
           headers: { Accept: 'application/json' }
         });
-        const result = await response.json();
-        if (!response.ok || String(result.success).toLowerCase() !== 'true') {
-          throw new Error(result.message || 'The enquiry could not be sent.');
+        const responseText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          throw new Error('The form service returned an unexpected response. Please try again or email hello@qaliso.co.za.');
+        }
+        const accepted = result.success === true || String(result.success).toLowerCase() === 'true';
+        if (!response.ok || !accepted) {
+          throw new Error(result.message || result.error || `Form service error (${response.status}).`);
         }
         enquiryForm.reset();
         status.textContent = 'Thank you — your enquiry has been submitted. We’ll be in touch.';
         status.dataset.state = 'success';
       } catch (error) {
-        status.textContent = 'Sorry, we couldn’t send that just now. Please email hello@qaliso.co.za instead.';
+        console.error('Qaliso enquiry form submission failed:', error);
+        status.textContent = error.message || 'Sorry, we couldn’t send that just now. Please email hello@qaliso.co.za instead.';
         status.dataset.state = 'error';
       } finally {
         submitButton.disabled = false;
