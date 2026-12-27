@@ -106,12 +106,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <textarea id="enquiry-message" name="message" rows="4" placeholder="What does your business do, and what would you like your website to achieve?" required></textarea>
       <button type="submit" id="enquiry-submit">Send enquiry <b aria-hidden="true">↗︎</b></button>
       <p class="form-status" id="enquiry-status" role="status" aria-live="polite">We’ll reply to your email as soon as we can.</p>
+      <p class="form-privacy-note">By sending this enquiry, you acknowledge our <a href="/privacy">Privacy Notice</a>.</p>
     </form>
     <small>Prefer email? hello@qaliso.co.za</small>
   </div>
 </section>
 </main>
-<footer><a class="wordmark footer-mark" href="/"><span class="mark">q.</span><span>qaliso<span class="wordmark-light">digital</span></span></a><p>Good ideas deserve a place of their own.</p><span>© {new Date().getFullYear()} Qaliso Digital</span><a href="#top">BACK TO TOP ↑</a></footer>
+<footer><a class="wordmark footer-mark" href="/"><span class="mark">q.</span><span>qaliso<span class="wordmark-light">digital</span></span></a><p>Good ideas deserve a place of their own.</p><span>© {new Date().getFullYear()} Qaliso Digital</span><div class="footer-links"><a href="/privacy">PRIVACY</a><a href="/terms">TERMS</a><a href="#top">BACK TO TOP ↑</a></div></footer>
 <script>
   const enquiryForm = document.querySelector('#enquiry-form');
   if (enquiryForm) {
