@@ -199,3 +199,9 @@ footer{background:var(--ink);color:white;padding:27px 6.5%;display:flex;align-it
 .project-link{display:inline-flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:15px;margin-top:18px;font-size:10px;font-weight:700}
 .project-link b{font-size:16px;color:var(--blue)}
 @media(max-width:650px){.project-grid{display:block;margin-top:30px}.project-card:nth-child(2){margin-top:22px}.project-preview{padding:12px 12px 0}.jobs-screen,.whisked-screen{height:270px;padding:18px}.jobs-screen-copy{left:20px;top:80px}.jobs-screen-copy strong{font-size:37px}.whisked-screen-copy{left:19px;top:80px}.whisked-screen-copy strong{font-size:32px}.whisked-screen-stamp{width:82px;height:82px;right:12px;top:112px;font-size:9px}.project-info{padding:20px}.project-info p{min-height:0}}
+
+/* Single featured project layout */
+.project-grid{grid-template-columns:minmax(0, .78fr) minmax(0, 1.22fr);max-width:100%}
+.project-card{grid-column:2}
+.project-card:nth-child(2){margin-top:0}
+@media(max-width:650px){.project-grid{display:block}.project-card{width:100%}}
