@@ -223,3 +223,39 @@ footer{background:var(--ink);color:white;padding:27px 6.5%;display:flex;align-it
 
 .enquiry-form .form-privacy-note{margin:2px 0 0;font-size:9px;line-height:1.6;color:#d6dcff}
 .enquiry-form .form-privacy-note a{color:var(--lime);text-decoration:underline;text-underline-offset:2px}
+
+
+/* One consistent Qaliso diagonal arrow, drawn in CSS to avoid emoji/platform glyphs. */
+.q-arrow{
+  display:inline-block;
+  position:relative;
+  width:15px;
+  height:15px;
+  flex:0 0 15px;
+  color:var(--lime);
+  vertical-align:middle;
+}
+.q-arrow::before{
+  content:"";
+  position:absolute;
+  width:12px;
+  height:1.6px;
+  background:currentColor;
+  left:1px;
+  top:10px;
+  transform:rotate(-45deg);
+  transform-origin:left center;
+}
+.q-arrow::after{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:6px;
+  right:0;
+  top:1px;
+  border-top:1.6px solid currentColor;
+  border-right:1.6px solid currentColor;
+}
+.text-link .q-arrow,.legal-back .q-arrow{color:var(--blue)}
+.project-preview .q-arrow{color:var(--lime)}
+.project-link .q-arrow{color:var(--blue)}
