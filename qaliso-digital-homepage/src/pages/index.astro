@@ -51,7 +51,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <div class="project-grid">
     <article class="project-card project-jobs">
       <a class="project-preview jobs-preview" href="https://jobs-za.co.za" target="_blank" rel="noopener noreferrer" aria-label="Visit Jobs ZA website">
-        <div class="preview-browser"><span>● ● ●</span><small>JOBS-ZA.CO.ZA</small><b>↗</b></div>
+        <div class="preview-browser"><span>● ● ●</span><small>JOBS-ZA.CO.ZA</small><span class="q-arrow" aria-hidden="true"></span></div>
         <div class="jobs-screen">
           <div class="jobs-brand"><span>JOBS</span><b>ZA</b><i>CAREERS START HERE</i></div>
           <div class="jobs-screen-copy"><small>YOUR NEXT CHAPTER STARTS HERE</small><strong>Find work.<br/><em>Move forward.</em></strong><span>Explore opportunities across South Africa.</span></div>
@@ -104,7 +104,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </select>
       <label for="enquiry-message">Tell us about your project</label>
       <textarea id="enquiry-message" name="message" rows="4" placeholder="What does your business do, and what would you like your website to achieve?" required></textarea>
-      <button type="submit" id="enquiry-submit">Send enquiry <b aria-hidden="true">↗︎</b></button>
+      <button type="submit" id="enquiry-submit">Send enquiry <span class="q-arrow" aria-hidden="true"></span></button>
       <p class="form-status" id="enquiry-status" role="status" aria-live="polite">We’ll reply to your email as soon as we can.</p>
       <p class="form-privacy-note">By sending this enquiry, you acknowledge our <a href="/privacy">Privacy Notice</a>.</p>
     </form>
@@ -151,7 +151,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         status.dataset.state = 'error';
       } finally {
         submitButton.disabled = false;
-        submitButton.innerHTML = 'Send enquiry <b aria-hidden="true">↗︎</b>';
+        submitButton.innerHTML = 'Send enquiry <span class="q-arrow" aria-hidden="true"></span>';
       }
     });
   }
