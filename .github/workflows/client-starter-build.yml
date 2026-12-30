@@ -1,0 +1,31 @@
+name: Validate client website starter
+
+on:
+  pull_request:
+    paths:
+      - "client-website-starter/**"
+      - ".github/workflows/client-starter-build.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "client-website-starter/**"
+      - ".github/workflows/client-starter-build.yml"
+
+jobs:
+  build-starter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client-website-starter
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build Astro site
+        run: npm run build
